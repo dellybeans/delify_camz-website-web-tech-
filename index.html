@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELIFYCAMZ - Digital &amp; Vintage Camera Store</title>
+    <!-- Google Fonts (Week 4 Syllabus: DM Serif Display + Plus Jakarta Sans + Caveat + Anton for Logo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- External CSS (Week 2) -->
+    <link rel="stylesheet" href="style.css">
+    <!-- jQuery Library (Week 8) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <!-- Scrapbook Ticker (HTML Tags Chart: <marquee>) -->
+    <marquee bgcolor="#442D1C" scrollamount="5" style="color: #E8D1A7; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; padding: 7px 0;">
+        &#10022; DELIFYCAMZ SCRAPBOOK &amp; CAMERA ARCHIVE &#10022; THE CAMERA STARTER VAULT &#10022; PASS THE CLICK: DONATE OR REQUEST A FREE STARTER CAMERA &#10022;
+    </marquee>
+
+    <!-- 1. HEADER & NAVIGATION MENU (Week 3 & Week 4) -->
+    <header>
+        <div class="logo-box">
+            <span class="logo-top">DELIFY</span>
+            <span class="logo-bottom">CAMZ</span>
+            <span class="logo-tape">CAMERA VAULT</span>
+        </div>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#cameras">Cameras</a></li>
+                <li><a href="#starter-vault">Starter Vault</a></li>
+                <li><a href="#pass-the-click">Pass the Click</a></li>
+                <li><a href="#account">Member Login</a></li>
+            </ul>
+        </nav>
+
+        <button class="btn-unique" onclick="viewCart()">
+            Camera Bag (<span id="cartCount">0</span>)
+            <span class="arrow-circle">&rarr;</span>
+        </button>
+    </header>
+
+    <main id="home">
+        <!-- 2. HERO SECTION ("delified" + Edgy Scrapbook Stickers) -->
+        <section class="hero">
+            <div class="hero-stage">
+                <h1 class="hero-title"><i>deli</i></h1>
+
+                <div class="sticker-row">
+                    <img src="assets/sticker-cam.png" alt="Halftone Camera Sticker" width="125" class="sticker-img sticker-left">
+                    <img src="assets/sticker-handcam.png" alt="Hand Holding Camera" width="195" class="sticker-img">
+                    <img src="assets/sticker-cat.png" alt="Halftone Cat Sticker" width="105" class="sticker-img sticker-cat">
+                    <img src="assets/digicam-clean.png" alt="Silver Digicam Frame" width="135" class="sticker-img sticker-right">
+                </div>
+
+                <h1 class="hero-title">fied</h1>
+            </div>
+
+            <!-- Single Hero Tagline (Caveat used ONLY here, no heart, dark brown, tight gap) -->
+            <p class="hero-tagline">
+                Every picture has a story.
+                <span class="tagline-sub">DELIFY CAMZ &middot; EST. 2026</span>
+            </p>
+
+            <div class="hero-bottom">
+                <img src="assets/film-strip.png" alt="Vintage Film Strip Detail" class="corner-film-strip">
+                <p class="mission-eyebrow">Our Moral Purpose</p>
+                <h2>Accessible, Not Exclusive</h2>
+                <p class="mission-desc">
+                    <b>DELIFYCAMZ</b> helps beginners learn photography in our <b>Starter Vault</b> and access donated cameras through <b>Pass the Click</b>.
+                </p>
+                <div class="mission-actions">
+                    <a href="#starter-vault" class="btn-unique btn-mission">1. Starter Vault <span class="arrow-circle">&rarr;</span></a>
+                    <a href="#pass-the-click" class="btn-unique btn-mission">2. Pass the Click <span class="arrow-circle">&rarr;</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT US SECTION (Beginning of Website) -->
+        <section class="about-card" id="about">
+            <img src="assets/sticker-charmcam.png" alt="Y2K Beaded Charm Digicam Cutout" class="about-scrapbook-cam">
+            <span class="badge">ABOUT US</span>
+            <h2>A little about why we're here.</h2>
+            <p>
+                We believe everyone deserves a chance to explore photography.
+            </p>
+            <p>
+                Whether you've always dreamed of becoming a photographer, want to pick it up as a hobby, or are simply curious about trying something new, Delified is here to help you get started.
+            </p>
+            <p>
+                We bring together new, vintage and pre-loved cameras at more accessible prices, making it easier to find something that fits your interests and budget. Not sure where to begin? Our Camera Guide is here to walk you through the basics, even if you've never held a camera before.
+            </p>
+            <p>
+                And because we don't think finances should stand between someone and their passion, there's <b>Pass the Click</b> &mdash; our community initiative connecting donated cameras with aspiring photographers who need a helping hand.
+            </p>
+            <p>
+                We're also big believers in giving things a second life. By encouraging the reuse of pre-loved cameras, we're making photography more accessible while supporting a more sustainable way of creating.
+            </p>
+            <p>
+                With international shipping, we're hoping to make all of this accessible beyond borders, reaching curious minds and creative souls wherever they may be.
+            </p>
+            <p><b>Different budgets. Different beginnings. One shared love for photography.</b></p>
+            <p><i>Here's to trying something new, finding your perspective and capturing a little more of the world.</i></p>
+        </section>
+
+        <!-- 3. CAMERA STORE CATALOG (4 Categories + Scrapbook Polaroid Grid) -->
+        <section class="showcase-section" id="cameras">
+            <h2>New Arrivals &amp; <i>Camera Vault</i></h2>
+            <p>Select a category to filter our curated digital &amp; vintage cameras:</p>
+
+            <div>
+                <button class="btn-filter active" onclick="filterCameras('all')">All Cameras</button>
+                <button class="btn-filter" onclick="filterCameras('vintage')">1. Vintage</button>
+                <button class="btn-filter" onclick="filterCameras('new')">2. Newly Released</button>
+                <button class="btn-filter" onclick="filterCameras('limited')">3. Limited Edition</button>
+                <button class="btn-filter" onclick="filterCameras('thrifted')">4. Thrifted / 2nd Hand</button>
+            </div>
+
+            <p id="categoryHeading"><b>Showing: All Categories</b></p>
+
+            <div class="grid-4">
+                <!-- Category 1: VINTAGE -->
+                <div class="card vintage">
+                    <span class="badge">VINTAGE</span><br>
+                    <img src="assets/cameras/Canon AE-1 Program.jpg" alt="Canon AE-1 Program">
+                    <h3>Canon AE-1 Program</h3>
+                    <p>35mm Vintage Film Camera (1981)</p>
+                    <p class="price">DHR 340</p>
+                    <button class="btn-snap" onclick="addToCart('Canon AE-1 Program', 340)">+ Snap to Bag</button>
+                </div>
+
+                <div class="card vintage">
+                    <span class="badge">VINTAGE</span><br>
+                    <img src="assets/cameras/Nikon FM2 Chrome.webp" alt="Nikon FM2 Chrome">
+                    <h3>Nikon FM2 Chrome</h3>
+                    <p>Mechanical 1/4000s Classic SLR</p>
+                    <p class="price">DHR 520</p>
+                    <button class="btn-snap" onclick="addToCart('Nikon FM2 Chrome', 520)">+ Snap to Bag</button>
+                </div>
+
+                <!-- Category 2: NEWLY RELEASED -->
+                <div class="card new">
+                    <span class="badge">NEWLY RELEASED</span><br>
+                    <img src="assets/cameras/Fujifilm X100VI.jpg" alt="Fujifilm X100VI">
+                    <h3>Fujifilm X100VI</h3>
+                    <p>40.2MP APS-C Digital &bull; 2025 Release</p>
+                    <p class="price">DHR 1599</p>
+                    <button class="btn-snap" onclick="addToCart('Fujifilm X100VI', 1599)">+ Snap to Bag</button>
+                </div>
+
+                <div class="card new">
+                    <span class="badge">NEWLY RELEASED</span><br>
+                    <img src="assets/cameras/Sony A7C II Compact.jpg" alt="Sony A7C II Compact">
+                    <h3>Sony A7C II Compact</h3>
+                    <p>33MP Full-Frame Mirrorless</p>
+                    <p class="price">DHR 2198</p>
+                    <button class="btn-snap" onclick="addToCart('Sony A7C II Compact', 2198)">+ Snap to Bag</button>
+                </div>
+
+                <!-- Category 3: LIMITED EDITION -->
+                <div class="card limited">
+                    <span class="badge">LIMITED EDITION</span><br>
+                    <img src="assets/cameras/Ricoh GR IIIx Urban.jpg" alt="Ricoh GR IIIx Urban">
+                    <h3>Ricoh GR IIIx Urban</h3>
+                    <p>Special Metallic Street Edition</p>
+                    <p class="price">DHR 1149</p>
+                    <button class="btn-snap" onclick="addToCart('Ricoh GR IIIx Urban', 1149)">+ Snap to Bag</button>
+                </div>
+
+                <!-- Category 4: THRIFTED / SECOND-HAND USED -->
+                <div class="card thrifted">
+                    <span class="badge">THRIFTED / USED</span><br>
+                    <img src="assets/cameras/Sony cybershot dsc-w230.jpg" alt="Sony Cyber-shot DSC-W230">
+                    <h3>Sony Cyber-shot DSC-W230</h3>
+                    <p>Thrifted Y2K 12.1MP CCD Digicam</p>
+                    <p class="price">DHR 165</p>
+                    <button class="btn-snap" onclick="addToCart('Sony Cyber-shot DSC-W230', 165)">+ Snap to Bag</button>
+                </div>
+
+                <div class="card thrifted">
+                    <span class="badge">THRIFTED / USED</span><br>
+                    <img src="assets/cameras/Canon PowerShot G10 (Used).jpg" alt="Canon PowerShot G10">
+                    <h3>Canon PowerShot G10 (Used)</h3>
+                    <p>Second-Hand 14.7MP CCD Compact</p>
+                    <p class="price">DHR 230</p>
+                    <button class="btn-snap" onclick="addToCart('Canon PowerShot G10', 230)">+ Snap to Bag</button>
+                </div>
+
+                <div class="card thrifted">
+                    <span class="badge">THRIFTED / USED</span><br>
+                    <img src="assets/cameras/FinePix Z20fd (Thrifted).jpg" alt="FinePix Z20fd">
+                    <h3>FinePix Z20fd (Thrifted)</h3>
+                    <p>Pre-loved Retro Pocket Digicam</p>
+                    <p class="price">DHR 150</p>
+                    <button class="btn-snap" onclick="addToCart('FinePix Z20fd (Thrifted)', 150)">+ Snap to Bag</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. THE CAMERA STARTER VAULT (Free Beginner's Guide) -->
+        <section class="content-section" id="starter-vault">
+            <div class="mission-banner">
+                <span class="badge">OUR MORAL PURPOSE</span>
+                <h3>Making Photography Accessible, Not Exclusive</h3>
+                <p>DELIFYCAMZ helps beginners learn photography for free, choose budget gear responsibly, and access donated cameras.</p>
+            </div>
+
+            <h2 style="text-align: center;">1. The Camera <i>Starter Vault</i> (Free Beginner's Guide)</h2>
+
+            <div class="grid-3">
+                <div class="vault-card">
+                    <span class="badge">STEP 01</span>
+                    <h3>What Camera Should a Beginner Buy?</h3>
+                    <p>You do <b>not</b> need an expensive camera to start. Choose one that teaches framing and manual settings within your budget.</p>
+                    <p><b>Tip:</b> Start with a <b>Thrifted CCD Digicam</b> (DHR 150&ndash;DHR 230) or a <b>35mm Vintage SLR</b>.</p>
+                </div>
+
+                <div class="vault-card">
+                    <div>
+                        <span class="badge">STEP 02</span>
+                        <h3>Film vs. Digital Explained</h3>
+                        <ul class="feature-list">
+                            <li><b>Film Cameras:</b> 36 shots per roll with authentic retro grain.</li>
+                            <li><b>Digital Cameras:</b> Instant screen preview and zero film costs &mdash; great for practice!</li>
+                        </ul>
+                    </div>
+                    <img src="assets/sticker-cinecam.png" alt="Vintage Film Movie Camera Cutout" width="165" class="scrapbook-cutout">
+                </div>
+
+                <div class="vault-card">
+                    <span class="badge">STEP 03</span>
+                    <h3>ISO, Shutter Speed &amp; Aperture</h3>
+                    <!-- Definition List (<dl>, <dt>, <dd> - HTML Tags Chart Page 1) -->
+                    <dl>
+                        <dt>ISO (Light)</dt>
+                        <dd>Low (100) for sun; High (1600) for night.</dd>
+                        <dt>Shutter Speed (Motion)</dt>
+                        <dd>Fast (1/1000s) freezes action; Slow blurs.</dd>
+                        <dt>Aperture (f-stop)</dt>
+                        <dd>Wide (f/1.8) blurs background; f/8 stays sharp.</dd>
+                    </dl>
+                </div>
+
+                <div class="vault-card">
+                    <div>
+                        <span class="badge">STEP 04</span>
+                        <h3>How to Choose on a Budget</h3>
+                        <ol>
+                            <li>Buy <b>thrifted / second-hand</b> gear.</li>
+                            <li>8MP&ndash;14MP is plenty for crisp photos.</li>
+                            <li>Always check the lens, battery, and flash.</li>
+                        </ol>
+                    </div>
+                    <img src="assets/sticker-charmcam.png" alt="Beaded Charm Y2K Digicam Cutout" width="165" class="scrapbook-cutout-right">
+                </div>
+
+                <div class="vault-card">
+                    <span class="badge">STEP 05</span>
+                    <h3>Affordable Recommendations</h3>
+                    <ul class="feature-list">
+                        <li><b>Under DHR 160:</b> FinePix Z20fd (Thrifted)</li>
+                        <li><b>Under DHR 175:</b> Sony Cyber-shot DSC-W230</li>
+                        <li><b>Under DHR 250:</b> Canon PowerShot G10</li>
+                    </ul>
+                    <a href="#cameras" class="btn-snap" onclick="filterCameras('thrifted')">View Thrifted Gear &rarr;</a>
+                </div>
+
+                <!-- Step 06: User-Friendly Beginner Tip & Gear Checklist (jQuery + JSON under the hood) -->
+                <div class="vault-card" style="text-align: center;">
+                    <span class="badge">STEP 06</span>
+                    <h3>Beginner Quick Tips</h3>
+                    <img src="assets/digicam-clean.png" alt="Silver Digicam" width="150">
+                    <div id="promoBox" class="highlight-box">
+                        <p id="jsonOutput" style="margin: 0;"><b>Golden Rule:</b> Great lighting matters more than an expensive camera body!</p>
+                    </div>
+                    <button id="loadTipBtn" class="btn-snap">Next Starter Tip</button>
+                    <button id="togglePromoBtn" class="btn-snap">Show / Hide Tip</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONDITION GRADING TABLE (Week 2 & 3) -->
+        <section class="content-section" id="grading">
+            <h2>Camera Condition &amp; Category Guide</h2>
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Condition Grade</th>
+                    <th>Cosmetic Status</th>
+                    <th>Warranty</th>
+                </tr>
+                <tr>
+                    <td><b>Newly Released</b></td>
+                    <td>Mint (10/10)</td>
+                    <td>Brand new in sealed box</td>
+                    <td>24 Months</td>
+                </tr>
+                <tr>
+                    <td><b>Limited Edition</b></td>
+                    <td>Collector Mint</td>
+                    <td>Numbered edition with certificate</td>
+                    <td>24 Months</td>
+                </tr>
+                <tr>
+                    <td><b>Vintage</b></td>
+                    <td>Grade A (9/10)</td>
+                    <td>Clean metal body, tested shutter</td>
+                    <td>12 Months</td>
+                </tr>
+                <tr>
+                    <td><b>Thrifted / 2nd Hand</b></td>
+                    <td>Grade B+ (8/10)</td>
+                    <td>Light pocket wear, 100% working flash</td>
+                    <td>6 Months</td>
+                </tr>
+                <tr>
+                    <td><b>Pass the Click (Donated)</b></td>
+                    <td>Community Tested</td>
+                    <td>Cleaned &amp; gifted free to students</td>
+                    <td>Free Starter Kit</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 6. PASS THE CLICK: APPLICANT VERIFICATION & RECIPIENT APPLICATION (Week 4 & 5) -->
+        <section class="content-section" id="pass-the-click">
+            <div class="mission-banner">
+                <img src="assets/digicam-clean.png" alt="Camera Donation" width="100"><br>
+                <span class="badge">SOCIAL INITIATIVE</span>
+                <h3>2. Pass the Click &mdash; Applicant Verification &amp; Exchange</h3>
+                <p>Helping donated cameras reach genuine aspiring photographers, students, and creators who need them most.</p>
+            </div>
+
+            <!-- 3 Verification Pillars (Identity, Genuine Need, Prevent Misuse) -->
+            <div class="flex-row">
+                <div class="vault-card flex-col">
+                    <span class="badge">1. IDENTITY VERIFICATION</span>
+                    <h3>Safe &amp; Private Checks</h3>
+                    <ul class="feature-list">
+                        <li><b>Emirates ID / Passport:</b> Used to verify your identity.</li>
+                        <li><b>Full Name &amp; Contact:</b> Matching your ID for communication.</li>
+                        <li><b>Age Check:</b> Confirms adult or guardian involvement.</li>
+                    </ul>
+                    <p><small><i>Privacy Note: Original Emirates ID is verified in person or via secure review &mdash; we never keep copies of your ID.</i></small></p>
+                </div>
+
+                <div class="vault-card flex-col">
+                    <span class="badge">2. GENUINE-NEED CHECK</span>
+                    <h3>Who Qualifies?</h3>
+                    <ul class="feature-list">
+                        <li>Whether you currently own photography gear.</li>
+                        <li>Why you need a camera &amp; what you want to create.</li>
+                        <li>Whether buying a camera is financially difficult.</li>
+                        <li>School, university, or community referrals welcome.</li>
+                    </ul>
+                </div>
+
+                <div class="vault-card flex-col">
+                    <span class="badge">3. RECIPIENT POLICY</span>
+                    <h3>Fair Community Rules</h3>
+                    <ul class="feature-list">
+                        <li>For <b>personal learning &amp; creative use</b> only.</li>
+                        <li>Must <b>never be resold</b> or exchanged for money.</li>
+                        <li>Notify Delified if you stop using it so we can pass it on.</li>
+                        <li>Optional voluntary progress photo updates.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Pass the Click: Camera Recipient / Donor Application Form -->
+            <form action="process_trade.php" method="post" onsubmit="return validateForm()">
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <span class="badge">PASS THE CLICK</span>
+                    <h3 style="font-family: 'DM Serif Display', serif; font-size: 26px; margin: 6px 0 2px 0;">Camera Recipient Application</h3>
+                    <p style="margin: 0; color: #743014;"><i>Help us get a camera into the right hands.</i></p>
+                </div>
+
+                <label for="category">Application Type:</label>
+                <select id="category" name="cameraCategory">
+                    <option value="Camera Recipient Application">Apply to Receive a Donated Camera (Pass the Click)</option>
+                    <option value="Camera Donor">Donate an Unused Camera to a Student</option>
+                    <option value="Thrifted Camera Exchange">Exchange a Thrifted Second-Hand Camera</option>
+                </select>
+
+                <label for="name">Full Name (matching your ID):</label>
+                <input type="text" id="name" name="sellerName" placeholder="Enter your full legal name">
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="sellerEmail" placeholder="Enter your email">
+
+                <label for="phone">Contact Number:</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g. +971 50 123 4567">
+
+                <label for="age">Age (if under 18, guardian consent is required):</label>
+                <input type="number" id="age" name="age" min="10" max="100" placeholder="Enter your age">
+
+                <label>Identity Verification Method (original ID checked securely; no copies stored):</label>
+                <div class="inline-group">
+                    <input type="radio" name="idMethod" value="Emirates ID" checked> <label>Emirates ID</label>
+                    <input type="radio" name="idMethod" value="Passport"> <label>Passport</label>
+                    <input type="radio" name="idMethod" value="Other approved verification"> <label>Other approved verification</label>
+                </div>
+
+                <label>Do you currently own a camera?</label>
+                <div class="inline-group">
+                    <input type="radio" name="ownsCamera" value="No" checked> <label>No</label>
+                    <input type="radio" name="ownsCamera" value="Yes"> <label>Yes</label>
+                </div>
+
+                <label>Is purchasing a camera financially difficult right now?</label>
+                <div class="inline-group">
+                    <input type="radio" name="financialNeed" value="Yes" checked> <label>Yes</label>
+                    <input type="radio" name="financialNeed" value="No"> <label>No</label>
+                </div>
+
+                <label for="referral">School / University / Community Referral (Optional):</label>
+                <input type="text" id="referral" name="referral" placeholder="e.g. Photography Club, Teacher, or N/A">
+
+                <label for="model">Why would you like to receive a camera &amp; what do you plan to learn or create?</label>
+                <textarea id="model" name="cameraModel" rows="4" placeholder="Share your story, what you want to photograph, or details of a camera you're donating..."></textarea>
+
+                <!-- Recipient Policy Agreement Box -->
+                <div class="policy-box">
+                    <b>Recipient Terms Summary:</b>
+                    <ul class="feature-list" style="margin: 6px 0 8px 0;">
+                        <li>Donated cameras are for personal creative learning and cannot be resold for money.</li>
+                        <li>If you no longer use the camera, let Delified know so we can pass the click to the next creator.</li>
+                    </ul>
+                    <div class="inline-group">
+                        <input type="checkbox" id="agreePolicy" name="agreePolicy" value="Agreed">
+                        <label for="agreePolicy"><b>I confirm that my application details are accurate and I agree to the recipient terms.</b></label>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 14px;">
+                    <button type="submit" class="btn-unique">Submit Application <span class="arrow-circle">&rarr;</span></button>
+                    <button type="reset" class="btn-snap">Clear</button>
+                </div>
+
+                <p id="message" style="text-align: center; font-weight: bold; margin-top: 10px;"></p>
+            </form>
+        </section>
+
+        <!-- 7. SIMPLE MEMBER LOGIN & SAVED SUBMISSIONS (Authentication & Data Storage Rubric) -->
+        <section class="content-section" id="account">
+            <h2 style="text-align: center;">Member Account &amp; Saved Applications</h2>
+            <div class="flex-row">
+                <div class="vault-card flex-col">
+                    <span class="badge">MEMBER SIGN-IN</span>
+                    <h3>Sign In to DELIFYCAMZ</h3>
+                    <label for="loginEmail">Email Address:</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email">
+                    <label for="loginPass">Password (min 6 characters):</label>
+                    <input type="password" id="loginPass" placeholder="Enter password" style="width: 100%; padding: 10px; margin: 5px 0 10px 0; border: 1px solid #84592B; border-radius: 6px; background-color: #f6ead4;">
+                    <button type="button" class="btn-unique" onclick="loginMember()">Sign In <span class="arrow-circle">&rarr;</span></button>
+                    <button type="button" class="btn-snap" onclick="logoutMember()">Sign Out</button>
+                    <p id="loginStatus" style="font-weight: bold; margin-top: 10px;">Not signed in.</p>
+                </div>
+
+                <div class="vault-card flex-col">
+                    <span class="badge">SAVED HISTORY</span>
+                    <h3>Your Recent Activity</h3>
+                    <p>Your Camera Bag orders and Pass the Click applications are saved locally in your browser:</p>
+                    <p id="savedSummary"><b>Saved Applications:</b> 0 | <b>Completed Orders:</b> 0</p>
+                    <button type="button" class="btn-snap" onclick="clearSavedData()">Clear Saved History</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. SUSTAINABILITY & COMMUNITY IMPACT (Compact SDG Section) -->
+        <section class="sdg-section" id="sustainability">
+            <p class="mission-eyebrow">Goals Our Initiative Supports</p>
+            <h2>A little creativity. <i>A little responsibility.</i></h2>
+            <p class="sdg-intro">
+                Delified supports the spirit of the UN Sustainable Development Goals through accessible learning, equipment reuse, and responsible consumption.
+            </p>
+
+            <div class="sdg-grid">
+                <div class="sdg-item">
+                    <img src="assets/sdg/sdg12.png" alt="SDG 12: Responsible Consumption and Production" class="sdg-icon">
+                    <div>
+                        <h4>SDG 12 &ndash; Responsible Consumption and Production</h4>
+                        <p>Reusing donated cameras and reducing unnecessary electronic waste.</p>
+                    </div>
+                </div>
+
+                <div class="sdg-item">
+                    <img src="assets/sdg/sdg4.jpg" alt="SDG 4: Quality Education" class="sdg-icon">
+                    <div>
+                        <h4>SDG 4 &ndash; Quality Education</h4>
+                        <p>Making photography education and beginner lessons accessible.</p>
+                    </div>
+                </div>
+
+                <div class="sdg-item">
+                    <img src="assets/sdg/sdg13.png" alt="SDG 13: Climate Action" class="sdg-icon">
+                    <div>
+                        <h4>SDG 13 &ndash; Climate Action</h4>
+                        <p>Supporting more responsible consumption and reducing the environmental impact of unnecessary replacements.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="sdg-note">
+                <i>Note: These are global goals our independent community initiative supports in spirit, not an official UN partnership or certification.</i>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <b>DELIFYCAMZ</b> &bull; <i>See the ordinary differently. Get Delified.</i></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

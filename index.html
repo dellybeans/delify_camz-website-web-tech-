@@ -208,7 +208,7 @@
                 <p>DELIFYCAMZ helps beginners learn photography for free, choose budget gear responsibly, and access donated cameras.</p>
             </div>
 
-            <h2 style="text-align: center;">1. The Camera <i>Starter Vault</i> (Free Beginner's Guide)</h2>
+            <h2 class="text-center">1. The Camera <i>Starter Vault</i> (Free Beginner's Guide)</h2>
 
             <div class="grid-3">
                 <div class="vault-card">
@@ -269,12 +269,12 @@
                 </div>
 
                 <!-- Step 06: User-Friendly Beginner Tip & Gear Checklist (jQuery + JSON under the hood) -->
-                <div class="vault-card" style="text-align: center;">
+                <div class="vault-card text-center">
                     <span class="badge">STEP 06</span>
                     <h3>Beginner Quick Tips</h3>
                     <img src="assets/digicam-clean.png" alt="Silver Digicam" width="150">
                     <div id="promoBox" class="highlight-box">
-                        <p id="jsonOutput" style="margin: 0;"><b>Golden Rule:</b> Great lighting matters more than an expensive camera body!</p>
+                        <p id="jsonOutput" class="no-margin"><b>Golden Rule:</b> Great lighting matters more than an expensive camera body!</p>
                     </div>
                     <button id="loadTipBtn" class="btn-snap">Next Starter Tip</button>
                     <button id="togglePromoBtn" class="btn-snap">Show / Hide Tip</button>
@@ -372,10 +372,10 @@
 
             <!-- Pass the Click: Camera Recipient / Donor Application Form -->
             <form action="process_trade.php" method="post" onsubmit="return validateForm()">
-                <div style="text-align: center; margin-bottom: 10px;">
+                <div class="text-center">
                     <span class="badge">PASS THE CLICK</span>
-                    <h3 style="font-family: 'DM Serif Display', serif; font-size: 26px; margin: 6px 0 2px 0;">Camera Recipient Application</h3>
-                    <p style="margin: 0; color: #743014;"><i>Help us get a camera into the right hands.</i></p>
+                    <h3 class="form-title">Camera Recipient Application</h3>
+                    <p class="form-subtitle">Help us get a camera into the right hands.</p>
                 </div>
 
                 <label for="category">Application Type:</label>
@@ -425,7 +425,7 @@
                 <!-- Recipient Policy Agreement Box -->
                 <div class="policy-box">
                     <b>Recipient Terms Summary:</b>
-                    <ul class="feature-list" style="margin: 6px 0 8px 0;">
+                    <ul class="feature-list">
                         <li>Donated cameras are for personal creative learning and cannot be resold for money.</li>
                         <li>If you no longer use the camera, let Delified know so we can pass the click to the next creator.</li>
                     </ul>
@@ -435,18 +435,18 @@
                     </div>
                 </div>
 
-                <div style="text-align: center; margin-top: 14px;">
+                <div class="form-actions">
                     <button type="submit" class="btn-unique">Submit Application <span class="arrow-circle">&rarr;</span></button>
                     <button type="reset" class="btn-snap">Clear</button>
                 </div>
 
-                <p id="message" style="text-align: center; font-weight: bold; margin-top: 10px;"></p>
+                <p id="message" class="text-center status-msg"></p>
             </form>
         </section>
 
         <!-- 7. SIMPLE MEMBER LOGIN & SAVED SUBMISSIONS (Authentication & Data Storage Rubric) -->
         <section class="content-section" id="account">
-            <h2 style="text-align: center;">Member Account &amp; Saved Applications</h2>
+            <h2 class="text-center">Member Account &amp; Saved Applications</h2>
             <div class="flex-row">
                 <div class="vault-card flex-col">
                     <span class="badge">MEMBER SIGN-IN</span>
@@ -454,10 +454,10 @@
                     <label for="loginEmail">Email Address:</label>
                     <input type="email" id="loginEmail" placeholder="Enter your email">
                     <label for="loginPass">Password (min 6 characters):</label>
-                    <input type="password" id="loginPass" placeholder="Enter password" style="width: 100%; padding: 10px; margin: 5px 0 10px 0; border: 1px solid #84592B; border-radius: 6px; background-color: #f6ead4;">
+                    <input type="password" id="loginPass" placeholder="Enter password">
                     <button type="button" class="btn-unique" onclick="loginMember()">Sign In <span class="arrow-circle">&rarr;</span></button>
                     <button type="button" class="btn-snap" onclick="logoutMember()">Sign Out</button>
-                    <p id="loginStatus" style="font-weight: bold; margin-top: 10px;">Not signed in.</p>
+                    <p id="loginStatus" class="status-msg">Not signed in.</p>
                 </div>
 
                 <div class="vault-card flex-col">

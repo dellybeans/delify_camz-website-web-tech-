@@ -1,23 +1,28 @@
 /* =========================================================
    DELIFYCAMZ - Simple JavaScript & jQuery (100% Syllabus)
-   Week 5: Variables, Arrays, Loops, DOM, alert/confirm, Validation
-   Week 8: jQuery Events, Animation, JSON.parse
-   Rubric Ready: Validation, Authentication, & Data Storage
+   Week 5: Variables, Arrays, Loops, DOM, alert/confirm
+   Week 6 & 8: Form Validation, jQuery Events, Animation & JSON
    ========================================================= */
 
 let cartItems = [];
 let totalPrice = 0;
 
-// 1. Add camera to bag (Week 5: Array, DOM, alert)
+// Helper to show a status message in any element
+function showMsg(id, text, color) {
+    let el = document.getElementById(id);
+    el.textContent = text;
+    el.style.color = color;
+}
+
+// 1. Add camera to bag
 function addToCart(cameraName, price) {
     cartItems.push(cameraName);
-    totalPrice = totalPrice + price;
-
+    totalPrice += price;
     document.getElementById("cartCount").textContent = cartItems.length;
     alert(cameraName + " (DHR " + price + ") added to your Camera Bag!");
 }
 
-// 2. View bag & confirm order (Week 5: for loop + confirm + localStorage)
+// 2. View bag & confirm order
 function viewCart() {
     if (cartItems.length === 0) {
         alert("Your Camera Bag is empty.");
@@ -26,15 +31,10 @@ function viewCart() {
 
     let listText = "";
     for (let i = 0; i < cartItems.length; i++) {
-        listText = listText + (i + 1) + ". " + cartItems[i] + "\n";
+        listText += (i + 1) + ". " + cartItems[i] + "\n";
     }
 
-    let ok = confirm(
-        "DELIFYCAMZ Camera Bag:\n" + listText +
-        "\nTotal: DHR " + totalPrice + "\n\nConfirm order?"
-    );
-
-    if (ok) {
+    if (confirm("DELIFYCAMZ Camera Bag:\n" + listText + "\nTotal: DHR " + totalPrice + "\n\nConfirm order?")) {
         let orders = Number(localStorage.getItem("delifyOrders") || 0) + 1;
         localStorage.setItem("delifyOrders", orders);
         updateSavedSummary();
@@ -46,10 +46,9 @@ function viewCart() {
     }
 }
 
-// 3. Filter cameras by category (Week 5 DOM + Week 8 jQuery fadeIn)
+// 3. Filter cameras by category
 function filterCameras(category) {
     let heading = document.getElementById("categoryHeading");
-
     if (category === "all") {
         heading.textContent = "Showing: All Categories";
         $(".card").fadeIn(400);
@@ -60,7 +59,7 @@ function filterCameras(category) {
     }
 }
 
-// 4. Pass the Click Form Validation & Data Storage (Week 6 + Rubric)
+// 4. Pass the Click Form Validation & Data Storage
 function validateForm() {
     let name = document.getElementById("name").value.trim();
     let email = document.getElementById("email").value.trim();
@@ -68,17 +67,14 @@ function validateForm() {
     let age = document.getElementById("age").value.trim();
     let reason = document.getElementById("model").value.trim();
     let agreed = document.getElementById("agreePolicy").checked;
-    let msg = document.getElementById("message");
 
-    if (name === "" || email === "" || phone === "" || age === "" || reason === "") {
-        msg.textContent = "Please fill in your full name, email, contact number, age, and reason.";
-        msg.style.color = "red";
+    if (!name || !email || !phone || !age || !reason) {
+        showMsg("message", "Please fill in your full name, email, contact number, age, and reason.", "red");
         return false;
     }
 
     if (!agreed) {
-        msg.textContent = "Please confirm your details and agree to the recipient terms.";
-        msg.style.color = "red";
+        showMsg("message", "Please confirm your details and agree to the recipient terms.", "red");
         return false;
     }
 
@@ -86,37 +82,30 @@ function validateForm() {
     localStorage.setItem("delifyApps", apps);
     updateSavedSummary();
 
-    if (Number(age) < 18) {
-        msg.textContent = "Application saved for " + name + "! Guardian consent will be verified during ID review.";
-    } else {
-        msg.textContent = "Application saved for " + name + "! We will contact you at " + phone + " for ID review.";
-    }
-    msg.style.color = "green";
+    let note = Number(age) < 18
+        ? "Application saved for " + name + "! Guardian consent will be verified during ID review."
+        : "Application saved for " + name + "! We will contact you at " + phone + " for ID review.";
+    showMsg("message", note, "green");
     return false;
 }
 
-// 5. Simple Member Authentication (Rubric Criterion 3: Authentication & Security)
+// 5. Simple Member Authentication & Saved History
 function loginMember() {
     let email = document.getElementById("loginEmail").value.trim();
     let pass = document.getElementById("loginPass").value.trim();
-    let status = document.getElementById("loginStatus");
 
-    if (email === "" || !email.includes("@") || pass.length < 6) {
-        status.textContent = "Enter a valid email and a password of at least 6 characters.";
-        status.style.color = "red";
+    if (!email.includes("@") || pass.length < 6) {
+        showMsg("loginStatus", "Enter a valid email and a password of at least 6 characters.", "red");
         return;
     }
 
     localStorage.setItem("delifyMember", email);
-    status.textContent = "Signed in as: " + email;
-    status.style.color = "green";
+    showMsg("loginStatus", "Signed in as: " + email, "green");
 }
 
 function logoutMember() {
     localStorage.removeItem("delifyMember");
-    let status = document.getElementById("loginStatus");
-    status.textContent = "Signed out.";
-    status.style.color = "#442D1C";
+    showMsg("loginStatus", "Signed out.", "#442D1C");
 }
 
 function updateSavedSummary() {
@@ -127,9 +116,7 @@ function updateSavedSummary() {
 
     let savedUser = localStorage.getItem("delifyMember");
     if (savedUser) {
-        let status = document.getElementById("loginStatus");
-        status.textContent = "Signed in as: " + savedUser;
-        status.style.color = "green";
+        showMsg("loginStatus", "Signed in as: " + savedUser, "green");
     }
 }
 
@@ -139,7 +126,7 @@ function clearSavedData() {
     updateSavedSummary();
 }
 
-// 6. jQuery Events, Animation & JSON Starter Tips (Week 8)
+// 6. jQuery Events, Animation & JSON Starter Tips
 let tipIndex = 0;
 let tipsJson = '[' +
     '{"title":"Golden Hour Rule","text":"Shoot 1 hour after sunrise or before sunset for warm natural tones."},' +
@@ -162,7 +149,7 @@ $(document).ready(function() {
     $("#loadTipBtn").click(function() {
         let tips = JSON.parse(tipsJson);
         let tip = tips[tipIndex % tips.length];
-        tipIndex = tipIndex + 1;
+        tipIndex++;
         $("#jsonOutput").html("<b>" + tip.title + ":</b> " + tip.text);
     });
 });
